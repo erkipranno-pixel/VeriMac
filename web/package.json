@@ -1,0 +1,9 @@
+{
+  "name": "verimac-web-reader",
+  "private": true,
+  "description": "VeriMac's web reader: shows a Mac's check result from the QR code link, on the phone itself.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
