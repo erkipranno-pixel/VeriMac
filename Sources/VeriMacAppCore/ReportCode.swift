@@ -19,11 +19,9 @@ public enum ReportCode {
             testedPorts: testedPorts)
     }
 
+    /// What the QR code holds: a link to the web reader with the summary after "#".
     public static func encode(_ report: Report, testedPorts: Int?) -> String {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        let data = (try? encoder.encode(summary(of: report, testedPorts: testedPorts))) ?? Data()
-        return String(decoding: data, as: UTF8.self)
+        summary(of: report, testedPorts: testedPorts).link().absoluteString
     }
 
     public static func decode(_ text: String) -> ReportSummary? {

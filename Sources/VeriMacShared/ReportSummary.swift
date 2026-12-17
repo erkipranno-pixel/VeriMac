@@ -1,3 +1,4 @@
+import Compression
 import Foundation
 
 /// The short summary the Mac app shows as a QR code and the iPhone app scans.
@@ -48,15 +49,80 @@ public struct ReportSummary: Codable, Equatable, Sendable {
         case notAReport
     }
 
-    /// Reads the text of a scanned QR code (or pasted text).
+    /// Reads the text of a scanned QR code or pasted text: a link to the web reader, or the plain JSON that
+    /// earlier versions of the Mac app showed.
     public static func read(_ text: String) -> Reading {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard text.utf8.count <= maxTextLength else { return .notAReport }
+        if let components = URLComponents(string: text), components.scheme != nil {
+            guard components.scheme == "https", let fragment = components.percentEncodedFragment,
+                  fragment.hasPrefix(linkKey),
+                  let packed = Data(base64URLEncoded: String(fragment.dropFirst(linkKey.count))),
+                  let json = unpack(packed)
+            else { return .notAReport }
+            return read(json: json)
+        }
+        return read(json: Data(text.utf8))
+    }
+
+    private static func read(json data: Data) -> Reading {
         struct Version: Decodable { let v: Int }
-        let data = Data(text.trimmingCharacters(in: .whitespacesAndNewlines).utf8)
         guard let version = try? JSONDecoder().decode(Version.self, from: data) else { return .notAReport }
         if version.v > formatVersion { return .newerFormat }
         guard version.v == formatVersion, let summary = try? JSONDecoder().decode(ReportSummary.self, from: data)
         else { return .notAReport }
         return .report(summary)
+    }
+
+    // MARK: Link to the web reader
+
+    /// The web page that shows a summary on any phone: this project's GitHub Pages site.
+    public static let readerURL = URL(string: "https://erkipranno-pixel.github.io/VeriMac/")!
+    static let linkKey = "r="
+    /// A scanned link is at most a few hundred characters; anything far longer isn't ours.
+    static let maxTextLength = 4_096
+    /// The packed JSON may unpack to at most this much, so a tiny crafted link can't unpack to gigabytes.
+    static let maxUnpackedSize = 64 * 1_024
+
+    /// A link to the web reader with this summary packed after "#". Browsers never send the part after "#" to
+    /// the server, so the result is read on the phone itself. Packed means JSON, then raw DEFLATE, then
+    /// base64url: about 400 characters for a full report.
+    public func link(base: URL = ReportSummary.readerURL) -> URL {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let json = (try? encoder.encode(self)) ?? Data()
+        var components = URLComponents(url: base, resolvingAgainstBaseURL: false) ?? URLComponents()
+        components.percentEncodedFragment = Self.linkKey + Self.pack(json).base64URLEncodedString()
+        return components.url ?? base
+    }
+
+    static func pack(_ data: Data) -> Data {
+        guard !data.isEmpty else { return Data() }
+        let capacity = data.count + 1_024
+        var output = Data(count: capacity)
+        let written = output.withUnsafeMutableBytes { out in
+            data.withUnsafeBytes { input in
+                compression_encode_buffer(
+                    out.bindMemory(to: UInt8.self).baseAddress!, capacity,
+                    input.bindMemory(to: UInt8.self).baseAddress!, data.count, nil, COMPRESSION_ZLIB)
+            }
+        }
+        return output.prefix(written)
+    }
+
+    static func unpack(_ data: Data) -> Data? {
+        guard !data.isEmpty else { return nil }
+        let capacity = maxUnpackedSize + 1
+        var output = Data(count: capacity)
+        let written = output.withUnsafeMutableBytes { out in
+            data.withUnsafeBytes { input in
+                compression_decode_buffer(
+                    out.bindMemory(to: UInt8.self).baseAddress!, capacity,
+                    input.bindMemory(to: UInt8.self).baseAddress!, data.count, nil, COMPRESSION_ZLIB)
+            }
+        }
+        guard written > 0, written <= maxUnpackedSize else { return nil }
+        return output.prefix(written)
     }
 
     public var reportDate: Date? { ISO8601DateFormatter().date(from: date) }
@@ -129,4 +195,22 @@ public enum SummaryVerdict: String, Sendable {
 public struct CheckResult: Equatable, Sendable {
     public let info: CheckInfo
     public let status: SummaryStatus
+}
+
+extension Data {
+    /// base64url without padding (RFC 4648 §5), safe in a URL fragment.
+    func base64URLEncodedString() -> String {
+        base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+    }
+
+    init?(base64URLEncoded text: String) {
+        let allowed = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+        guard !text.isEmpty, text.allSatisfy(allowed.contains), text.count % 4 != 1 else { return nil }
+        var base64 = text.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        base64 += String(repeating: "=", count: (4 - base64.count % 4) % 4)
+        self.init(base64Encoded: base64)
+    }
 }

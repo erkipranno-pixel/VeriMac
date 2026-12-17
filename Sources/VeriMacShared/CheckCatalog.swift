@@ -77,7 +77,7 @@ public enum CheckCatalog {
 
     public static func info(for id: String) -> CheckInfo {
         all.first { $0.id == id }
-            ?? CheckInfo(id: id, title: id, about: "A check this version of the iPhone app doesn't know yet.",
+            ?? CheckInfo(id: id, title: id, about: "A check this version of VeriMac doesn't know yet.",
                          action: "See the report on the Mac for details.")
     }
 }

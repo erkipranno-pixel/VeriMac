@@ -1,0 +1,501 @@
+{
+  "newerFormatLink" : "https://erkipranno-pixel.github.io/VeriMac/#r=q1ZKVrKqrtVRSlGyUjIyMLLQNTAEohADAyswilLSUcoFSvkmJjvl52crBBTlA0Xyi0GqLfQMgOwiIDMvPyg1xS0nMb0YKFCmZGVUCwA",
+  "reports" : [
+    {
+      "checklist" : [
+        {
+          "detail" : "Setup didn't ask for the previous owner's Apple ID and showed no Remote Management screen.",
+          "id" : "setup",
+          "title" : "Erased and set up in front of you"
+        },
+        {
+          "detail" : "Compare C02ZK1ABMD6T with the sticker under the case and on the box.",
+          "id" : "serial",
+          "title" : "Serial number matches"
+        },
+        {
+          "detail" : "Enter the serial at checkcoverage.apple.com: the model must match this Mac.",
+          "id" : "coverage",
+          "title" : "Apple shows the same model"
+        },
+        {
+          "detail" : "The Mac's port test found 3 working ports. Make sure that's every port the Mac has.",
+          "id" : "ports",
+          "title" : "Every USB-C port works"
+        },
+        {
+          "detail" : "Type every key in Notes, including the top row and Touch ID if it has one.",
+          "id" : "keyboard",
+          "title" : "Every key works"
+        },
+        {
+          "detail" : "Click in each corner and try scrolling.",
+          "id" : "trackpad",
+          "title" : "Trackpad works"
+        },
+        {
+          "detail" : "No dead pixels, marks or uneven light on a white and on a black screen.",
+          "id" : "display",
+          "title" : "Screen is clean"
+        },
+        {
+          "detail" : "Play music, then record a voice memo and play it back.",
+          "id" : "sound",
+          "title" : "Speakers and microphone work"
+        },
+        {
+          "detail" : "Open Photo Booth.",
+          "id" : "camera",
+          "title" : "Camera works"
+        },
+        {
+          "detail" : "With the charger plugged in, the battery icon shows it charging.",
+          "id" : "charging",
+          "title" : "It charges"
+        },
+        {
+          "detail" : "No dents, bends, missing screws or liquid marks.",
+          "id" : "body",
+          "title" : "No damage"
+        }
+      ],
+      "link" : "https://erkipranno-pixel.github.io/VeriMac/#r=TYzNDoIwEIRfhexJEyAt_qY30XhREg-cuNW2gQZtSVsghvDuLidN9jDzzc5MIIBN0HAnR-5U-uQhKPcBBhziH66V6bVRiOt_rKUyQYflvUduR6Ocb3SXchH0wIO25m5Fi3EHcwwSRUayQ0JoQnclOTJC8CqsvjEquMitbaOHs9EKDd3GlKyXXb8UD2mGugO2icEhcEpeX7z2CL1BfyZZdaOnvLjsS2QDMDp_AQ",
+      "name" : "red flags",
+      "results" : [
+        {
+          "id" : "ownership.activationLock",
+          "status" : "p"
+        },
+        {
+          "id" : "hardware.battery",
+          "status" : "a"
+        },
+        {
+          "id" : "hardware.identity",
+          "status" : "u"
+        },
+        {
+          "id" : "hardware.genuine",
+          "status" : "g"
+        }
+      ],
+      "summary" : {
+        "c" : {
+          "hardware.battery" : "a",
+          "hardware.genuine" : "g",
+          "hardware.identity" : "u",
+          "ownership.activationLock" : "p"
+        },
+        "d" : "2027-01-15T08:00:00Z",
+        "m" : "MacBook Pro (Mac14,10)",
+        "os" : "27.2",
+        "p" : 3,
+        "r" : "redFlags",
+        "sn" : "C02ZK1ABMD6T",
+        "v" : 1
+      }
+    },
+    {
+      "checklist" : [
+        {
+          "detail" : "Setup didn't ask for the previous owner's Apple ID and showed no Remote Management screen.",
+          "id" : "setup",
+          "title" : "Erased and set up in front of you"
+        },
+        {
+          "detail" : "Compare the serial in Apple menu › About This Mac with the sticker under the case and on the box.",
+          "id" : "serial",
+          "title" : "Serial number matches"
+        },
+        {
+          "detail" : "Enter the serial at checkcoverage.apple.com: the model must match this Mac.",
+          "id" : "coverage",
+          "title" : "Apple shows the same model"
+        },
+        {
+          "detail" : "The Mac's port test found 1 working port. Make sure that's every port the Mac has.",
+          "id" : "ports",
+          "title" : "Every USB-C port works"
+        },
+        {
+          "detail" : "Type every key in Notes, including the top row and Touch ID if it has one.",
+          "id" : "keyboard",
+          "title" : "Every key works"
+        },
+        {
+          "detail" : "Click in each corner and try scrolling.",
+          "id" : "trackpad",
+          "title" : "Trackpad works"
+        },
+        {
+          "detail" : "No dead pixels, marks or uneven light on a white and on a black screen.",
+          "id" : "display",
+          "title" : "Screen is clean"
+        },
+        {
+          "detail" : "Play music, then record a voice memo and play it back.",
+          "id" : "sound",
+          "title" : "Speakers and microphone work"
+        },
+        {
+          "detail" : "Open Photo Booth.",
+          "id" : "camera",
+          "title" : "Camera works"
+        },
+        {
+          "detail" : "With the charger plugged in, the battery icon shows it charging.",
+          "id" : "charging",
+          "title" : "It charges"
+        },
+        {
+          "detail" : "No dents, bends, missing screws or liquid marks.",
+          "id" : "body",
+          "title" : "No damage"
+        }
+      ],
+      "link" : "https://erkipranno-pixel.github.io/VeriMac/#r=LczBCoMwEIThd5lzlE08FPIGvffUWxrXKkWQzaZVxHd3Kd6Gj5_ZkRF3DFWrcJtHzh9EvOEwJul_yfCVVFm2iwvnKpNubZkWoxWHQ28jULg1FBryDx9iR5Hoabk13kEs-H_fledi_DU-Tg",
+      "name" : "unknown checks and statuses, no serial",
+      "results" : [
+        {
+          "id" : "security.sip",
+          "status" : "u"
+        },
+        {
+          "id" : "hardware.battery",
+          "status" : "g"
+        },
+        {
+          "id" : "future.check",
+          "status" : "g"
+        }
+      ],
+      "summary" : {
+        "c" : {
+          "future.check" : "g",
+          "hardware.battery" : "g",
+          "security.sip" : "x"
+        },
+        "d" : "2027-02-01T12:30:00Z",
+        "m" : null,
+        "os" : null,
+        "p" : 1,
+        "r" : "checkItems",
+        "sn" : null,
+        "v" : 1
+      }
+    },
+    {
+      "checklist" : [
+        {
+          "detail" : "Setup didn't ask for the previous owner's Apple ID and showed no Remote Management screen.",
+          "id" : "setup",
+          "title" : "Erased and set up in front of you"
+        },
+        {
+          "detail" : "Compare ABC123DEF4 with the sticker under the case and on the box.",
+          "id" : "serial",
+          "title" : "Serial number matches"
+        },
+        {
+          "detail" : "Enter the serial at checkcoverage.apple.com: the model must match this Mac.",
+          "id" : "coverage",
+          "title" : "Apple shows the same model"
+        },
+        {
+          "detail" : "The port test ran but found none. Try again with a cable that carries data.",
+          "id" : "ports",
+          "title" : "Every USB-C port works"
+        },
+        {
+          "detail" : "Type every key in Notes, including the top row and Touch ID if it has one.",
+          "id" : "keyboard",
+          "title" : "Every key works"
+        },
+        {
+          "detail" : "Click in each corner and try scrolling.",
+          "id" : "trackpad",
+          "title" : "Trackpad works"
+        },
+        {
+          "detail" : "No dead pixels, marks or uneven light on a white and on a black screen.",
+          "id" : "display",
+          "title" : "Screen is clean"
+        },
+        {
+          "detail" : "Play music, then record a voice memo and play it back.",
+          "id" : "sound",
+          "title" : "Speakers and microphone work"
+        },
+        {
+          "detail" : "Open Photo Booth.",
+          "id" : "camera",
+          "title" : "Camera works"
+        },
+        {
+          "detail" : "With the charger plugged in, the battery icon shows it charging.",
+          "id" : "charging",
+          "title" : "It charges"
+        },
+        {
+          "detail" : "No dents, bends, missing screws or liquid marks.",
+          "id" : "body",
+          "title" : "No damage"
+        }
+      ],
+      "link" : "https://erkipranno-pixel.github.io/VeriMac/#r=bZBRa8MgFIX_SvFpgzRoulGWt7RdobDB2Pa0N6e3VpJ4w9U0dKX_fVroHpKBD_qd4_F4z0yx8swUukDY5N9S1Yawd3oXoPWsZIZlf2pHuLcNjDFBiwEqpcDfpIMkPUiCGBgC0GmMDbjeOhhjq8EFG252HByQP9gul0rFUsH_IwR7lMGie0FVT-Wua2C3mfBWtxOGZKSzP9ewdSPtzeFB9RRL5XtLbar5Jr0fkPRYNzJADdABjRUPsgH9cfJxqBPNdld0yVhKLHixnPPFXPBP_lRyHtdXtKdrr1KtEOtZZWl2Fw_iMRPFffpDmkuxzEXcxzCesdTA4TvobSONT8-5SKrVWhSLzfP2IZIjK8XlFw",
+      "name" : "all good",
+      "results" : [
+        {
+          "id" : "hardware.genuine",
+          "status" : "g"
+        },
+        {
+          "id" : "hardware.identity",
+          "status" : "g"
+        },
+        {
+          "id" : "ownership.activationLock",
+          "status" : "g"
+        },
+        {
+          "id" : "ownership.mdm",
+          "status" : "g"
+        },
+        {
+          "id" : "ownership.organizationClaim",
+          "status" : "g"
+        },
+        {
+          "id" : "ownership.appleID",
+          "status" : "g"
+        },
+        {
+          "id" : "ownership.accounts",
+          "status" : "g"
+        },
+        {
+          "id" : "control.profiles",
+          "status" : "g"
+        },
+        {
+          "id" : "control.remoteAccess",
+          "status" : "g"
+        },
+        {
+          "id" : "control.backgroundItems",
+          "status" : "g"
+        },
+        {
+          "id" : "security.sip",
+          "status" : "g"
+        },
+        {
+          "id" : "security.sealedSystem",
+          "status" : "g"
+        },
+        {
+          "id" : "security.gatekeeper",
+          "status" : "g"
+        },
+        {
+          "id" : "security.firmwarePassword",
+          "status" : "g"
+        },
+        {
+          "id" : "hardware.battery",
+          "status" : "g"
+        }
+      ],
+      "summary" : {
+        "c" : {
+          "control.backgroundItems" : "g",
+          "control.profiles" : "g",
+          "control.remoteAccess" : "g",
+          "hardware.battery" : "g",
+          "hardware.genuine" : "g",
+          "hardware.identity" : "g",
+          "ownership.accounts" : "g",
+          "ownership.activationLock" : "g",
+          "ownership.appleID" : "g",
+          "ownership.mdm" : "g",
+          "ownership.organizationClaim" : "g",
+          "security.firmwarePassword" : "g",
+          "security.gatekeeper" : "g",
+          "security.sealedSystem" : "g",
+          "security.sip" : "g"
+        },
+        "d" : "2027-03-10T09:00:00Z",
+        "m" : "MacBook Air (Mac15,12)",
+        "os" : "27.1",
+        "p" : 0,
+        "r" : "noRedFlags",
+        "sn" : "ABC123DEF4",
+        "v" : 1
+      }
+    },
+    {
+      "checklist" : [
+        {
+          "detail" : "Setup didn't ask for the previous owner's Apple ID and showed no Remote Management screen.",
+          "id" : "setup",
+          "title" : "Erased and set up in front of you"
+        },
+        {
+          "detail" : "Compare K7Q2X9LMNP with the sticker under the case and on the box.",
+          "id" : "serial",
+          "title" : "Serial number matches"
+        },
+        {
+          "detail" : "Enter the serial at checkcoverage.apple.com: the model must match this Mac.",
+          "id" : "coverage",
+          "title" : "Apple shows the same model"
+        },
+        {
+          "detail" : "Not tested. On the Mac, click Test USB ports and plug your phone into each port.",
+          "id" : "ports",
+          "title" : "Every USB-C port works"
+        },
+        {
+          "detail" : "Type every key in Notes, including the top row and Touch ID if it has one.",
+          "id" : "keyboard",
+          "title" : "Every key works"
+        },
+        {
+          "detail" : "Click in each corner and try scrolling.",
+          "id" : "trackpad",
+          "title" : "Trackpad works"
+        },
+        {
+          "detail" : "No dead pixels, marks or uneven light on a white and on a black screen.",
+          "id" : "display",
+          "title" : "Screen is clean"
+        },
+        {
+          "detail" : "Play music, then record a voice memo and play it back.",
+          "id" : "sound",
+          "title" : "Speakers and microphone work"
+        },
+        {
+          "detail" : "Open Photo Booth.",
+          "id" : "camera",
+          "title" : "Camera works"
+        },
+        {
+          "detail" : "With the charger plugged in, the battery icon shows it charging.",
+          "id" : "charging",
+          "title" : "It charges"
+        },
+        {
+          "detail" : "No dents, bends, missing screws or liquid marks.",
+          "id" : "body",
+          "title" : "No damage"
+        }
+      ],
+      "link" : "https://erkipranno-pixel.github.io/VeriMac/#r=q1ZKVrKqVsovz0stKs7ILNDLTclVslJKVKrVUUoBMowMjMx1DUx0DQxDDC2sDAyAKEpJRwmkJtM3MVlBA0QaGeoYagJF84tBOsz0DIDsIiCzOD83tSQjMy_dL7UcKFScBxTzNg80irD08fULAIqUKVkZ1gIA",
+      "name" : "ports not tested, unknown verdict",
+      "results" : [
+        {
+          "id" : "ownership.mdm",
+          "status" : "a"
+        }
+      ],
+      "summary" : {
+        "c" : {
+          "ownership.mdm" : "a"
+        },
+        "d" : "2027-04-01T18:00:00Z",
+        "m" : "iMac (iMac21,1)",
+        "os" : "26.0",
+        "p" : null,
+        "r" : "somethingNew",
+        "sn" : "K7Q2X9LMNP",
+        "v" : 1
+      }
+    },
+    {
+      "checklist" : [
+        {
+          "detail" : "Setup didn't ask for the previous owner's Apple ID and showed no Remote Management screen.",
+          "id" : "setup",
+          "title" : "Erased and set up in front of you"
+        },
+        {
+          "detail" : "Compare $&{count}</b> with the sticker under the case and on the box.",
+          "id" : "serial",
+          "title" : "Serial number matches"
+        },
+        {
+          "detail" : "Enter the serial at checkcoverage.apple.com: the model must match this Mac.",
+          "id" : "coverage",
+          "title" : "Apple shows the same model"
+        },
+        {
+          "detail" : "The Mac's port test found 2 working ports. Make sure that's every port the Mac has.",
+          "id" : "ports",
+          "title" : "Every USB-C port works"
+        },
+        {
+          "detail" : "Type every key in Notes, including the top row and Touch ID if it has one.",
+          "id" : "keyboard",
+          "title" : "Every key works"
+        },
+        {
+          "detail" : "Click in each corner and try scrolling.",
+          "id" : "trackpad",
+          "title" : "Trackpad works"
+        },
+        {
+          "detail" : "No dead pixels, marks or uneven light on a white and on a black screen.",
+          "id" : "display",
+          "title" : "Screen is clean"
+        },
+        {
+          "detail" : "Play music, then record a voice memo and play it back.",
+          "id" : "sound",
+          "title" : "Speakers and microphone work"
+        },
+        {
+          "detail" : "Open Photo Booth.",
+          "id" : "camera",
+          "title" : "Camera works"
+        },
+        {
+          "detail" : "With the charger plugged in, the battery icon shows it charging.",
+          "id" : "charging",
+          "title" : "It charges"
+        },
+        {
+          "detail" : "No dents, bends, missing screws or liquid marks.",
+          "id" : "body",
+          "title" : "No damage"
+        }
+      ],
+      "link" : "https://erkipranno-pixel.github.io/VeriMac/#r=LY7NCoMwEIRfRYZSKtiqASmEmGOfoKfSiyZiBTVhY39AfPdutTCH3dlvhp1hIGeoWteutyqtNSQ8Erj32FB4dP402IE91WksCSyPIhPnY1awrlkhV904sVFDGwUy5SdynCdHZdU3NB3yWP9KAzN3aBUMdX7S203EKv0bzHhIkYAYpMZe-qoNbIaR991-Nu45Tsv6ZoIXZL58AQ",
+      "name" : "hostile text",
+      "results" : [
+        {
+          "id" : "<b>bold</b>",
+          "status" : "p"
+        },
+        {
+          "id" : "ownership.mdm",
+          "status" : "u"
+        }
+      ],
+      "summary" : {
+        "c" : {
+          "<b>bold</b>" : "p",
+          "ownership.mdm" : "<i>"
+        },
+        "d" : "2027-05-05T05:05:05Z",
+        "m" : "<img src=x onerror=alert(1)>",
+        "os" : "\"><script>alert(2)</script>",
+        "p" : 2,
+        "r" : "redFlags",
+        "sn" : "$&{count}</b>",
+        "v" : 1
+      }
+    }
+  ],
+  "tooLargeLink" : "https://erkipranno-pixel.github.io/VeriMac/#r=7ck9CsJAAITRu0y9wiaNsAfwAGJlF0yw8QcUbELu7uIpLN7jq2bWXNLWrWROy1jH_a4OvVOt7dc5Jfd-TQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMDfSskrLY_ncZkPt-n67sMnbdi-"
+}
