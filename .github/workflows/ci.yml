@@ -1,0 +1,38 @@
+# Runs the tests and builds both apps for every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tools
+        run: xcodebuild -version && swift --version
+
+      - name: Tests
+        run: ./scripts/test.sh
+
+      - name: Mac app (Apple chip and Intel)
+        run: ./scripts/build-app.sh
+
+      - name: iPhone app (Simulator, unsigned)
+        run: |
+          xcodebuild -project iOS/VeriMacPhone.xcodeproj -scheme VeriMacPhone \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/iphone-sim \
+            CODE_SIGNING_ALLOWED=NO build

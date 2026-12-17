@@ -1,0 +1,11 @@
+// Signing for the VeriMac iPhone app.
+//
+// Don't put your own values here: put them in Signing.local.xcconfig next to this file, which git ignores.
+// scripts/install-iphone.sh creates it for you. It can set:
+//   DEVELOPMENT_TEAM = your Team ID (Xcode › Settings › Accounts › your Apple ID › Team).
+//   BUNDLE_ID_PREFIX = a reverse-DNS name you control. Bundle IDs are unique across Apple, so if you build
+//                      VeriMac yourself, use your own prefix (e.g. com.yourname).
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = app.verimac
+
+#include? "Signing.local.xcconfig"

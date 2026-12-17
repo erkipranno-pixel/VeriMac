@@ -1,0 +1,25 @@
+# Build output
+.build/
+dist/
+DerivedData/
+
+# Xcode and SwiftPM user state
+xcuserdata/
+*.xcuserstate
+.swiftpm/xcode/xcuserdata/
+.swiftpm/configuration/
+
+# Your own signing settings (Team ID, bundle prefix)
+iOS/Config/Signing.local.xcconfig
+
+# Never commit signing material or keys
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# macOS
+.DS_Store
