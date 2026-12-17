@@ -16,10 +16,22 @@ reads stays on the devices involved.
 
 ## The QR code
 
-Contains the Mac's model, macOS version, serial number, the date, the verdict, each check's result
-(good, needs attention, couldn't verify, problem) and how many USB ports worked. Nothing else: no
-names, accounts or Apple IDs. It is read by pointing a phone's camera at the Mac's screen; nothing is
-sent over a network.
+A link to VeriMac's web page. After the `#` it contains the Mac's model, macOS version, serial number,
+the date, the verdict, each check's result (good, needs attention, couldn't verify, problem) and how
+many USB ports worked, compressed. Nothing else: no names, accounts or Apple IDs. It is read by pointing
+a phone's camera at the Mac's screen; nothing is sent between the Mac and the phone.
+
+## The web page (erkipranno-pixel.github.io/VeriMac)
+
+- **The result never leaves your phone.** Browsers don't send the part of a link after `#` to any
+  server, and the page reads it with code that runs on the phone.
+- **Hosting:** GitHub Pages serves the page's files. Like any website host, GitHub can see that a phone
+  loaded the page (its IP address and browser), but not the result. The page sets no cookies and has no
+  analytics, ads or third-party code; its security policy only lets it load its own files.
+- **Stores** the Macs you scanned, your ticks and notes in your browser's storage on your phone.
+  "Delete this Mac", "Delete all", or clearing the browser's website data removes them.
+- After the first visit the page keeps a copy of its own files so it works offline. No results are
+  stored in that copy.
 
 ## The iPhone app
 

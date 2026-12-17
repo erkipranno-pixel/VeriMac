@@ -12,7 +12,7 @@ Especially welcome:
 
 - a way to make VeriMac report "no red flags" on a Mac that is locked, managed or claimed;
 - anything that lets VeriMac change the inspected Mac, or reveal the seller's personal data;
-- anything that lets a nearby device read or fake what the iPhone app receives;
+- anything that lets a link or QR code run code in the web page, or read someone's saved Macs;
 - weaknesses in how releases are built or signed.
 
 ## What VeriMac does to stay safe
@@ -27,6 +27,12 @@ Especially welcome:
 - **The QR code is the only link between Mac and phone.** Nothing is sent over a network, so there's no
   device to pair with and nothing to intercept. The phone only reads what is on the screen it's
   pointed at.
+- **The web page treats every link as untrusted.** Links are size-limited (4 KB, and at most 64 KB
+  once unpacked), every field is type-checked, and text from a link is only ever inserted as text, never
+  as HTML. A test fails if the page's code uses `innerHTML` or similar. A strict Content-Security-Policy
+  lets the page load and run only its own files.
+- **A link can be forged** to show a made-up result, like any screenshot. The page says to trust only a
+  code you scanned yourself from the Mac's screen.
 - **Data on the iPhone is encrypted** by iOS Data Protection and unreadable while the phone is locked.
 - **Never "Trust" the seller's Mac.** The USB port test works without it; trusting a computer gives
   it access to your phone's data.

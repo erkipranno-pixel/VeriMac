@@ -13,8 +13,10 @@ changes nothing, and sends nothing anywhere. A QR code then takes the result to 
 > software, which the seller controls. Always do [the buying routine](#the-buying-routine) too.
 
 - **Mac app:** runs the checks, tests the USB-C ports, shows the QR code, exports a PDF.
-- **iPhone app:** scans the QR code, keeps a list of the Macs you've looked at, and walks you through
-  the checks only a person can do (keyboard, screen, serial on the case…).
+- **Web page for your phone:** scan the QR code with your phone's camera and the result opens there, with
+  the checks only a person can do (keyboard, screen, serial on the case…). Nothing to install; works on
+  iPhone and Android.
+- **iPhone app (optional):** the same, as an app you build yourself with Xcode.
 - **Command-line tool:** the same checks in Terminal.
 
 ## At the seller's: how it works
@@ -23,9 +25,10 @@ changes nothing, and sends nothing anywhere. A QR code then takes the result to 
    page in Safari, or with the Terminal command below. Nothing is installed: it's one app, about 5 MB.
 2. **Run check.** About 30 seconds. **Full scan…** additionally asks Apple whether a company owns the Mac;
    the seller types their administrator password in macOS's own dialog.
-3. **QR code › scan it with your phone.** The result is now on your phone. Nothing went over Wi-Fi or
-   Bluetooth, so there's no device to pair with and nobody nearby can connect to either device: you choose
-   the Mac by pointing your camera at its screen.
+3. **QR code.** Point your phone's camera at it and tap the link. VeriMac's web page opens with the result
+   and keeps it on your phone. Nothing went over Wi-Fi or Bluetooth between the two devices, so there's
+   nothing to pair and nobody nearby can connect to either: you choose the Mac by pointing your camera at
+   its screen.
 4. **Test USB ports.** Plug your phone into each port in turn. If your iPhone asks
    **"Trust This Computer?", tap Don't Trust**: the port still counts, and the seller's Mac can't reach
    your phone.
@@ -44,16 +47,19 @@ the [Releases](../../releases/latest) page:
 cd "$(mktemp -d)" && curl -fsSLO https://github.com/erkipranno-pixel/VeriMac/releases/latest/download/VeriMac.zip && shasum -a 256 VeriMac.zip && ditto -xk VeriMac.zip . && open VeriMac.app
 ```
 
-## The iPhone app
+## On your phone
 
-Scan the Mac's QR code (or paste it) and the app keeps the result: the verdict, model, serial number and
-every check with what it means and what to do about it, worst first. It adds the checks software can't
-do as a list to tick off, and a notes field for price and seller.
+The QR code is a link to [VeriMac's web page](https://erkipranno-pixel.github.io/VeriMac/) with the result
+packed in after `#`. Browsers never send that part of a link to any server, so the page reads the result
+on your phone. It shows the verdict, model, serial number and every check with what it means and what to
+do about it, worst first, plus a list of the checks software can't do and a notes field. Your checked Macs
+are kept in the browser on your phone; add the page to your Home Screen so the browser doesn't clear them.
+It also works offline after the first visit.
 
-Everything stays on your iPhone, encrypted by iOS and unreadable while the phone is locked. The only
-permission it asks for is the camera.
+### The iPhone app (optional)
 
-VeriMac isn't on the App Store, so for now you build the iPhone app yourself with Xcode (free):
+The same as an app, with the list stored encrypted by iOS. VeriMac isn't on the App Store, so you build
+it yourself with Xcode (free):
 
 1. Xcode › Settings… › Accounts: add your Apple ID.
 2. Plug the iPhone in, unlock it and tap **Trust** (your own Mac, so that's fine). On the iPhone, turn on
@@ -145,7 +151,7 @@ as described there.
 Needs a Mac with Xcode 16 or later. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
-./scripts/test.sh                 # 195 tests
+./scripts/test.sh                 # 208 Swift tests, then 27 web page tests (Node.js)
 ./scripts/build-app.sh            # dist/VeriMac.app and dist/verimac
 ./scripts/release.sh              # dist/VeriMac.zip (signed and notarized when DEVELOPER_ID is set)
 ./scripts/install-iphone.sh       # the iPhone app, on a plugged-in iPhone
@@ -159,6 +165,7 @@ Sources/VeriMacAppCore    app logic without UI: port test, admin scan, QR summar
 Sources/VeriMacApp        the Mac app (SwiftUI), plus USB, Thunderbolt and power reading
 Sources/VeriMacShared     shared with the iPhone app: QR summary, check explanations, checklist, saved list
 iOS/VeriMacPhone          the iPhone app's screens and camera scanner
+web/                      the web page for phones (plain HTML, CSS and JavaScript; data generated from Swift)
 Tests/                    Swift Testing suites, run with recorded command output
 docs/                     publishing plan and test evidence reports
 ```

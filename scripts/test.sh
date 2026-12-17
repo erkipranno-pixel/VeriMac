@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Runs the test suite. With only Command Line Tools installed (no Xcode), Swift's
+# Runs every test: Swift, then the web reader's. With only Command Line Tools installed (no Xcode), Swift's
 # test framework lives in a folder SwiftPM doesn't search, so point the build at it.
 set -euo pipefail
 cd "${0:A:h}/.."
@@ -11,4 +11,11 @@ if [[ ! -d /Applications/Xcode.app && -d "$CLT/Frameworks/Testing.framework" ]];
          -Xlinker -rpath -Xlinker "$CLT/Frameworks"
          -Xlinker -rpath -Xlinker "$CLT/usr/lib")
 fi
-exec swift test "${extra[@]}" "$@"
+swift test "${extra[@]}" "$@"
+
+# The web reader's tests (web/tests), with Node.js's built-in test runner. No packages to install.
+if command -v node >/dev/null; then
+  (cd web && node --test)
+else
+  echo "Node.js isn't installed, so the web reader's tests were skipped (cd web && node --test)." >&2
+fi

@@ -102,9 +102,9 @@ camera. The native app (C) stays in the repository for people who want it.
 | 1 | Name, logo, bundle IDs (`app.verimac.mac`, `app.verimac.iphone`) | Done |
 | 2 | Privacy hardening (masking, removal, seller note, Don't Trust, encrypted storage) | Done |
 | 3 | LICENSE, NOTICE, SECURITY.md, PRIVACY.md, CONTRIBUTING.md, .gitignore | Done (copyright name to fill in) |
-| 4 | CI and release workflows, `scripts/release.sh` | Written; first run happens on GitHub |
-| 5 | GitHub CLI, private repository, first push | Waiting for your GitHub sign-in |
-| 6 | Web reader (option A): QR code as a link, page on GitHub Pages | Waiting for your decision |
+| 4 | CI, release and web page workflows, `scripts/release.sh` | Written; first runs on GitHub |
+| 5 | GitHub CLI, private repository, first push | Done |
+| 6 | Web reader (option A): QR code as a link, page on GitHub Pages | Built and tested; goes live when the repository is public |
 
 **B. If you join the Apple Developer Program ($99/year)**
 
@@ -114,7 +114,8 @@ camera. The native app (C) stays in the repository for people who want it.
 
 **C. First public release**
 
-1. Fill in the copyright name, check the README, make the repository public.
+1. Fill in the copyright name, check the README, make the repository public, then turn on Pages
+   (Settings › Pages › Source: GitHub Actions) so the QR code's link works.
 2. In the repository settings: protect `main`, require approval for the `release` environment, turn on
    private vulnerability reporting and Dependabot alerts for Actions.
 3. Tag `v0.4.0`, check the draft release, publish it.
