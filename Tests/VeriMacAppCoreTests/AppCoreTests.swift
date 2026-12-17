@@ -44,7 +44,9 @@ struct ReportCodeTests {
         let report = Report(version: "0.2.0", generatedAt: Date(), macOSVersion: "26.6.2",
                             model: "MacBook Pro (MacBookPro18,3)", deepScan: true, findings: allChecks,
                             serialNumber: "C02ZK1ABMD6T")
-        #expect(ReportCode.encode(report, testedPorts: 4).utf8.count < 1000)
+        let code = ReportCode.encode(report, testedPorts: 4)
+        #expect(code.hasPrefix("https://erkipranno-pixel.github.io/VeriMac/#r="))
+        #expect(code.utf8.count < 500)
     }
 
     @Test func untestedPortsAreLeftOut() throws {
