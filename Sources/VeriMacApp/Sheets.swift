@@ -106,8 +106,9 @@ struct QRCodeSheet: View {
                     .frame(width: 300, height: 300)
                     .padding(10)
                     .background(.white, in: RoundedRectangle(cornerRadius: 8))
-                Text("Scan it with the VeriMac iPhone app to keep the verdict, model, serial number and the "
-                     + "result of every check, and to tick off the checks only you can do.")
+                Text("Point your phone's camera at it and tap the link. The result opens in VeriMac's web page "
+                     + "with the checks only you can do, and stays on your phone: it isn't sent anywhere. "
+                     + "The VeriMac iPhone app can scan it too.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -123,7 +124,7 @@ struct QRCodeSheet: View {
                     } label: {
                         Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
                     }
-                    .help("Copies the summary. With the same Apple ID on both, paste it in the iPhone app.")
+                    .help("Copies the link. With the same Apple ID on both, paste it into Safari or the iPhone app.")
                 }
                 Spacer()
                 Button("Done") { dismiss() }

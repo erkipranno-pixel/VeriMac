@@ -23,3 +23,6 @@ iOS/Config/Signing.local.xcconfig
 
 # macOS
 .DS_Store
+
+# Local tool settings
+.claude/

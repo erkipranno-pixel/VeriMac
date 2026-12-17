@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
   --bg: #f3f5f9; --card: #fff; --text: #0b1526; --muted: #5a6478; --line: #e2e7ef;
-  --brand1: #0a1838; --brand2: #0c3d66; --brand3: #0e7c86;
+  --brand1: #0a1838; --brand2: #0c3d66; --brand3: #0e7c86; --link: #0b6f78;
   --p: #d32f2f; --a: #c77700; --u: #5b6b82; --g: #1f9d55;
   --p-bg: #fdecec; --a-bg: #fff4e0; --u-bg: #eef1f6; --g-bg: #e7f6ee;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1220; --card: #141d2f; --text: #e8edf6; --muted: #9aa6bd; --line: #26324c;
+    --bg: #0b1220; --card: #141d2f; --text: #e8edf6; --muted: #9aa6bd; --line: #26324c; --link: #6fd8ce;
     --p: #ff6b6b; --a: #ffb340; --u: #9fb0cc; --g: #4ad08a;
     --p-bg: #3a1717; --a-bg: #3a2a0d; --u-bg: #1c2638; --g-bg: #12301f;
   }
@@ -15,7 +15,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
-a { color: var(--brand3); }
+a { color: var(--link); }
 .bar { position: sticky; top: 0; z-index: 1; padding: calc(env(safe-area-inset-top) + 10px) 16px 12px;
   background: linear-gradient(135deg, var(--brand1), var(--brand2) 60%, var(--brand3)); }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 19px; }
@@ -41,6 +41,7 @@ h3 { font-size: 16px; margin: 18px 0 8px; display: flex; align-items: center; ga
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
 .facts dt { color: var(--muted); } .facts dd { margin: 0; }
 .mac-list, .checklist, .results { list-style: none; margin: 0; padding: 0; }
+.checklist.card, .results.card { padding: 2px 14px; }
 .mac-list li + li { margin-top: 10px; }
 .mac-row { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
 .mac-row-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }

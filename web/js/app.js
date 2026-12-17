@@ -48,7 +48,7 @@ function h(tag, props = {}, ...children) {
 
 function show(title, ...content) {
   document.title = title ? `${title} · VeriMac` : 'VeriMac';
-  main.replaceChildren(...content);
+  main.replaceChildren(...content.flat(Infinity).filter((part) => part !== null && part !== undefined && part !== false));
   window.scrollTo(0, 0);
   main.focus({ preventScroll: true });
 }

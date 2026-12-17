@@ -148,6 +148,12 @@ export function progress(mac) {
 
 // Saving on this phone
 
+/** A random id. crypto.randomUUID only exists on https pages; getRandomValues works everywhere. */
+function randomID() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 /** Same content, same text, whatever the order of keys. */
 function canonical(value) {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
@@ -169,7 +175,7 @@ function readEntry(entry) {
  * The Macs scanned on this phone, newest first, in `storage` (the browser's localStorage).
  * A list that can't be read is kept aside under `<key>.unreadable` rather than overwritten.
  */
-export function createStore(storage, { now = () => new Date(), newID = () => crypto.randomUUID() } = {}) {
+export function createStore(storage, { now = () => new Date(), newID = randomID } = {}) {
   function load() {
     const raw = storage.getItem(STORAGE_KEY);
     if (raw === null) return [];
