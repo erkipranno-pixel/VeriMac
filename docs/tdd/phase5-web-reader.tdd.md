@@ -79,9 +79,21 @@ At 375×812 (phone size) in the app's built-in browser, served from `127.0.0.1`,
 
 The web code has no coverage tool set up (no packages); its tests cover every exported function of `core.js`.
 
+## After going live (2026-12-18)
+
+The live page was opened with a made-up QR link in a separate headless Chrome, then again with no network and an
+emptied browser cache. It works offline. **Bug found:** the offline copy (`sw.js`) was stored under the page's full
+address, including the part after `#`, so the last scanned result stayed in the browser after "Delete this Mac".
+Nothing was sent anywhere.
+
+| Stage | Evidence |
+|---|---|
+| RED | `test: the offline copy must not keep a scanned result (RED)`: 2 of 3 tests in `web/tests/sw.test.js` fail, showing the stored `#r=…` addresses |
+| GREEN | `fix: the offline copy no longer keeps a scanned result`: 30 web tests pass; 0 addresses with a result in Chrome's offline copy |
+
+The fix stores files under their plain address, and the new version erases the old copy.
+
 ## Known gaps
 
-- The page isn't live until the repository is public and Pages is turned on, so it hasn't been opened on a
-  real phone from the QR code yet.
-- The offline copy (`sw.js`) hasn't been tried offline.
+- The page hasn't been opened on a real phone from the QR code yet.
 - `app.js` (the screens) has no automated tests beyond the HTML-safety check; it was checked by hand as above.

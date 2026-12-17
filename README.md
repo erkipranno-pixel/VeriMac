@@ -172,7 +172,7 @@ as described there.
 Needs a Mac with Xcode 16 or later. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
-./scripts/test.sh                 # 208 Swift tests, then 27 web page tests (Node.js)
+./scripts/test.sh                 # 208 Swift tests, then 30 web page tests (Node.js)
 ./scripts/build-app.sh            # dist/VeriMac.app and dist/verimac
 ./scripts/release.sh              # dist/VeriMac.zip (signed and notarized when DEVELOPER_ID is set)
 ./scripts/install-iphone.sh       # the iPhone app, on a plugged-in iPhone
