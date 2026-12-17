@@ -21,8 +21,8 @@ changes nothing, and sends nothing anywhere. A QR code then takes the result to 
 
 ## At the seller's: how it works
 
-1. **Get VeriMac onto the seller's Mac.** Download it from this project's [Releases](../../releases/latest)
-   page in Safari, or with the Terminal command below. Nothing is installed: it's one app, about 5 MB.
+1. **Get VeriMac onto the seller's Mac**, with the seller's OK, as described in
+   [Install with Terminal](#install-with-terminal-about-a-minute). It's one app, about 5 MB.
 2. **Run check.** About 30 seconds. **Full scan…** additionally asks Apple whether a company owns the Mac;
    the seller types their administrator password in macOS's own dialog.
 3. **QR code.** Point your phone's camera at it and tap the link. VeriMac's web page opens with the result
@@ -37,15 +37,36 @@ changes nothing, and sends nothing anywhere. A QR code then takes the result to 
 The seller sees a short note explaining that VeriMac only reads, and that their account names and Apple
 ID are hidden from the report.
 
-### Downloading
+### Install with Terminal (about a minute)
 
-Until releases are notarized by Apple, macOS blocks VeriMac when it's downloaded with a browser. Download
-it with Terminal instead (files fetched this way aren't flagged), and compare the checksum with the one on
-the [Releases](../../releases/latest) page:
+VeriMac isn't notarized by Apple (a paid yearly service), so macOS blocks it when it's downloaded with a
+browser. Downloading it with this Terminal command avoids that, and needs no password.
 
-```bash
-cd "$(mktemp -d)" && curl -fsSLO https://github.com/erkipranno-pixel/VeriMac/releases/latest/download/VeriMac.zip && shasum -a 256 VeriMac.zip && ditto -xk VeriMac.zip . && open VeriMac.app
-```
+1. On the Mac you're checking, open Safari and go to **github.com/erkipranno-pixel/VeriMac**. Scroll down
+   to this command and click the copy button in its corner:
+
+   ```bash
+   cd "$(mktemp -d)" && curl -fsSLO https://github.com/erkipranno-pixel/VeriMac/releases/latest/download/VeriMac.zip -O https://github.com/erkipranno-pixel/VeriMac/releases/latest/download/VeriMac.zip.sha256 && shasum -a 256 -c VeriMac.zip.sha256 && ditto -xk VeriMac.zip . && open VeriMac.app
+   ```
+
+2. Press **⌘ Space**, type **Terminal** and press **Return**.
+3. Press **⌘V** to paste, then **Return**.
+
+   If macOS says **"Possible malware, Paste blocked"**: it warns like this about commands copied from
+   websites on Macs where Terminal is rarely used, because scammers use that trick. Make sure you copied the
+   command from this page and that it only downloads from `https://github.com/erkipranno-pixel/VeriMac/`,
+   then click **Paste Anyway**.
+4. After a few seconds Terminal shows `VeriMac.zip: OK` and VeriMac opens.
+5. When you're done, choose **VeriMac › Remove VeriMac from This Mac** and close Terminal.
+
+**What the command does, in order:** makes a new temporary folder, downloads VeriMac and its checksum from this
+project's [Releases](../../releases/latest), checks that the download arrived intact (if not, it stops there),
+unzips it and opens it. It doesn't change any settings.
+
+**Without Terminal:** download `VeriMac.zip` from [Releases](../../releases/latest), double-click it, and try to
+open VeriMac. macOS blocks it. Then go to System Settings › Privacy & Security, scroll down, click
+**Open Anyway** and enter the Mac's login password
+([Apple's instructions](https://support.apple.com/guide/mac-help/mh40616/mac)).
 
 ## On your phone
 

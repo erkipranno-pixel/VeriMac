@@ -101,12 +101,13 @@ camera. The native app (C) stays in the repository for people who want it.
 |---|---|---|
 | 1 | Name, logo, bundle IDs (`app.verimac.mac`, `app.verimac.iphone`) | Done |
 | 2 | Privacy hardening (masking, removal, seller note, Don't Trust, encrypted storage) | Done |
-| 3 | LICENSE, NOTICE, SECURITY.md, PRIVACY.md, CONTRIBUTING.md, .gitignore | Done (copyright name to fill in) |
+| 3 | LICENSE, NOTICE, SECURITY.md, PRIVACY.md, CONTRIBUTING.md, .gitignore | Done |
 | 4 | CI, release and web page workflows, `scripts/release.sh` | Written; first runs on GitHub |
 | 5 | GitHub CLI, private repository, first push | Done |
 | 6 | Web reader (option A): QR code as a link, page on GitHub Pages | Built and tested; goes live when the repository is public |
 
-**B. If you join the Apple Developer Program ($99/year)**
+**B. If you join the Apple Developer Program ($99/year)** (decided on 2026-12-18: not for now; the README has a
+Terminal install guide instead)
 
 1. Developer ID certificate and App Store Connect API key, stored as secrets in the `release`
    environment. Releases are then notarized automatically and open on any Mac without warnings.
@@ -114,18 +115,16 @@ camera. The native app (C) stays in the repository for people who want it.
 
 **C. First public release**
 
-1. Fill in the copyright name, check the README, make the repository public, then turn on Pages
-   (Settings › Pages › Source: GitHub Actions) so the QR code's link works.
+1. Make the repository public, turn on Pages (Settings › Pages › Source: GitHub Actions) and run the
+   "Web reader" workflow, so the QR code's link works.
 2. In the repository settings: protect `main`, require approval for the `release` environment, turn on
    private vulnerability reporting and Dependabot alerts for Actions.
-3. Tag `v0.4.0`, check the draft release, publish it.
+3. Publish the v0.4.0 draft release, so the README's install command works.
 
 ---
 
 ## 6. What only you can do
 
 1. Sign in to GitHub on this Mac (`gh auth login`).
-2. Decide the phone side (web reader, TestFlight or build-from-source) and whether to pay for
-   notarization.
-3. Give the name to show in "Copyright (c) 2026 …" in LICENSE.
-4. Make the repository public and publish the first release when you're happy.
+2. Decide the phone side and notarization (decided: web reader plus the native app; no notarization).
+3. Make the repository public and publish the first release when you're happy.

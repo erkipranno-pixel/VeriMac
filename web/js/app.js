@@ -78,8 +78,9 @@ function showHome() {
       h('p', {}, 'VeriMac shows whether a second-hand Mac is locked to someone else, managed by a company, '
         + 'remotely controlled or not genuine.'),
       h('ol', { class: 'steps' },
-        h('li', {}, 'On the Mac you\'re looking at, open VeriMac and click ', h('b', {}, 'Run check'), '.'),
-        h('li', {}, 'Click ', h('b', {}, 'QR code'), '.'),
+        h('li', {}, 'In the browser of the Mac you\'re looking at, open ',
+          h('b', {}, 'github.com/erkipranno-pixel/VeriMac'), ' and follow "Install with Terminal".'),
+        h('li', {}, 'In VeriMac, click ', h('b', {}, 'Run check'), ', then ', h('b', {}, 'QR code'), '.'),
         h('li', {}, 'Point your phone\'s camera at the code and tap the link that appears.')),
       h('p', { class: 'muted' }, 'The result opens here and is kept on this phone. It\'s never sent anywhere.')),
     storageWarning());

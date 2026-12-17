@@ -38,9 +38,12 @@ Especially welcome:
   it access to your phone's data.
 - **No third-party code.** VeriMac uses only Apple's frameworks, so there are no dependencies to
   compromise.
-- **Releases** are built by GitHub Actions from tagged commits and published with SHA-256 checksums and
-  build provenance (see `.github/workflows/`). When the project's Apple Developer ID is set up, the Mac
-  app is also signed and notarized by Apple in the same workflow.
+- **Releases** are built from tagged commits with `scripts/release.sh` and published with SHA-256
+  checksums. Normally GitHub Actions builds them and adds build provenance (see `.github/workflows/`); when
+  GitHub has no macOS machine available, the maintainer builds them, and the release notes say so. v0.4.0
+  was built that way.
+- **The Mac app isn't notarized by Apple.** The README explains how to install it and what each part of the
+  install command does.
 
 ## Limits
 
