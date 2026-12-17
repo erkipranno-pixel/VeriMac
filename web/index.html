@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Only this site's own files may load or run: no third-party code, no trackers, no inline scripts. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0A1838">
+  <meta name="description" content="See a used Mac's VeriMac check on your phone. The result is read on your phone and never sent anywhere.">
+  <meta name="apple-mobile-web-app-title" content="VeriMac">
+  <title>VeriMac</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#">
+      <img src="icons/icon-180.png" alt="" width="30" height="30">
+      <span>VeriMac</span>
+    </a>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript>
+      <p class="card">VeriMac needs JavaScript to read the result in the link. It runs only on this phone.</p>
+    </noscript>
+  </main>
+  <footer class="footer">
+    <p>Results are read on this phone and kept only here. Nothing is sent anywhere: no accounts, no tracking.</p>
+    <p><a href="https://github.com/erkipranno-pixel/VeriMac" rel="noopener noreferrer">About VeriMac and its source code</a></p>
+    <p>VeriMac is not affiliated with or endorsed by Apple Inc. Mac is a trademark of Apple Inc., registered in the U.S. and other countries and regions.</p>
+  </footer>
+</body>
+</html>
