@@ -95,5 +95,6 @@ The fix stores files under their plain address, and the new version erases the o
 
 ## Known gaps
 
-- The page hasn't been opened on a real phone from the QR code yet.
+- Opened from the QR code with an iPhone's normal camera on 2026-12-18: the result showed in Safari. Not tried
+  on an Android phone.
 - `app.js` (the screens) has no automated tests beyond the HTML-safety check; it was checked by hand as above.

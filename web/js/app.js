@@ -99,7 +99,7 @@ function showHome() {
           h('span', { class: 'muted' }, `${formatDate(mac.summary.d)} · ${done} of ${total} checked by hand`)),
         h('span', { class: 'chevron', 'aria-hidden': 'true' }, '›')));
     })),
-    installTip(),
+    keepTip(),
     storageWarning(),
     h('p', { class: 'center' }, h('button', {
       class: 'link danger',
@@ -112,10 +112,10 @@ function showHome() {
     }, 'Delete all')));
 }
 
-function installTip() {
+function keepTip() {
   if (isInstalled() || !canSave) return null;
-  return h('p', { class: 'tip' }, 'Tip: add VeriMac to your Home Screen to keep this list. Browsers may clear '
-    + 'websites\' data that isn\'t used for a while. In Safari, tap Share, then Add to Home Screen.');
+  return h('p', { class: 'tip' }, 'Your browser may clear this list if you don\'t open this page for a while '
+    + '(Safari: about a week). To keep a result, export the PDF on the Mac or take a screenshot.');
 }
 
 function storageWarning() {

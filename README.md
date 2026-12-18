@@ -74,7 +74,8 @@ The QR code is a link to [VeriMac's web page](https://erkipranno-pixel.github.io
 packed in after `#`. Browsers never send that part of a link to any server, so the page reads the result
 on your phone. It shows the verdict, model, serial number and every check with what it means and what to
 do about it, worst first, plus a list of the checks software can't do and a notes field. Your checked Macs
-are kept in the browser on your phone; add the page to your Home Screen so the browser doesn't clear them.
+are kept in the browser on your phone. It may clear them if you don't open the page for a while (Safari: about
+a week), so to keep a result, export the PDF on the Mac or take a screenshot.
 It also works offline after the first visit.
 
 ### The iPhone app (optional)
